@@ -455,6 +455,7 @@ export function HomePage() {
   const reduced = !!useReducedMotion();
   const [activeProduct, setActiveProduct] = useState(0);
   const product = PRODUCT_CATEGORIES[activeProduct];
+  const showcaseItem = product?.items[0];
   const [openIndustry, setOpenIndustry] = useState(0);
   const [shownIndustry, setShownIndustry] = useState(0);
   const toggleIndustry = (i: number) => {
@@ -571,7 +572,7 @@ export function HomePage() {
                 })}
               </div>
 
-              {product && (
+              {product && showcaseItem && (
                 <motion.div
                   key={product.id}
                   initial={reduced ? false : { opacity: 0, x: 12 }}
@@ -584,7 +585,7 @@ export function HomePage() {
                     <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl">{product.title}</h3>
                     <p className="mt-4 font-serif text-lg italic leading-relaxed text-[#3E6290]">{product.shortDescription}</p>
                     <Link
-                      to={`/products/?category=${product.id}`}
+                      to={`/products/${product.id}/`}
                       className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#1D7CF2] hover:text-[#1C3D73]"
                     >
                       View range <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -594,7 +595,8 @@ export function HomePage() {
                     <ProductImage
                       categoryId={product.id}
                       slug={product.slug}
-                      name={product.image.alt}
+                      name={showcaseItem.name}
+                      imageUrl={showcaseItem.image}
                       width={1000}
                       className="!aspect-auto h-full w-full"
                     />

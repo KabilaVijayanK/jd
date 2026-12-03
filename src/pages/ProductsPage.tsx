@@ -74,8 +74,8 @@ export function ProductsPage() {
   return (
     <PageShell>
       <SeoHead
-        title="Automotive Shafts and Machined Components | J.D. Associates"
-        description="Explore J.D. Associates product catalogue: EV axle shafts, metal shafts, cardan shafts, connecting rods, cams, gears, jig fixtures, and receiving gauges."
+        title="Precision Machined Components and Switchgear Parts | J.D. Associates"
+        description="Explore J.D. Associates product catalogue: precision turned components, electrical parts, shafts, switchgear mechanisms, sheet-metal parts and aluminium machined components."
         canonicalPath="/products/"
         breadcrumbs={breadcrumbs}
       />
@@ -205,6 +205,7 @@ export function ProductsPage() {
                             categoryId={product.category.id}
                             slug={product.slug}
                             name={product.name}
+                            imageUrl={product.image}
                             width={700}
                             className="transition-transform duration-500 group-hover:scale-105"
                           />

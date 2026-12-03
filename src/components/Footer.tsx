@@ -133,7 +133,7 @@ export function Footer() {
             <ul className="mt-6 space-y-3">
               {PRODUCT_CATEGORIES.map((category) => (
                 <li key={category.id}>
-                  <Link to={`/products/?category=${category.id}`} className={linkClass}>
+                  <Link to={`/products/${category.id}/`} className={linkClass}>
                     <span
                       aria-hidden="true"
                       className="h-px w-3 bg-white/30 transition-all group-hover:w-5 group-hover:bg-[#7DD3FC]"

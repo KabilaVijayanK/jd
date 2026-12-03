@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ProductsPage } from './pages/ProductsPage';
+import { ProductCategoryPage } from './pages/ProductCategoryPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { FacilitiesPage } from './pages/FacilitiesPage';
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="/about-us/" element={<AboutPage />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/products/" element={<ProductsPage />} />
+            <Route path="/products/:categoryId/" element={<ProductCategoryPage />} />
             <Route path="/products/:categoryId/:slug/" element={<ProductDetailPage />} />
             <Route path="/facilities" element={<FacilitiesPage />} />
             <Route path="/facilities/" element={<FacilitiesPage />} />

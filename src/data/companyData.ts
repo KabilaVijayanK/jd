@@ -2,6 +2,7 @@ export interface ProductItem {
   name: string;
   note: string;
   specStatus: string;
+  image: string;
 }
 
 export interface ProductImage {
@@ -23,6 +24,13 @@ export interface ProductCategory {
   items: ProductItem[];
   drawingNote: string;
   relevantIndustries: string[];
+  seoTitle?: string;
+  metaDescription?: string;
+  h1?: string;
+  processSteps?: string[];
+  whyBuy?: string[];
+  quoteNote?: string;
+  faqs?: FaqItem[];
 }
 
 export interface IndustryItem {
@@ -136,215 +144,154 @@ export const CUSTOMER_LOGOS = [
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
-    id: 'axle-shafts',
-    slug: 'axle-shafts',
-    code: 'CAT-01',
-    title: 'Axle Shafts',
-    image: {
-      url: '/images/axle-shafts.jpg',
-      alt: 'Steel machinery and industrial machined components',
-      credit: 'Brando Louhivaara',
-      creditUrl: 'https://unsplash.com/photos/k76Iqu0S120',
-    },
-    shortDescription:
-      'Precision-turned electric vehicle and automotive rear axle shafts machined to OEM dimensional profiles.',
-    fullDescription:
-      'Manufactured using CNC turning and finishing operations to meet dimensional requirements for electric vehicle and conventional axle assemblies. Available across confirmed EV and legacy shaft lengths, as well as custom drawing-based variants.',
-    materialsNote: 'Manufactured in Steel and Alloy Steels per client drawing requirements.',
-    drawingNote: 'Tolerances, heat-treatment, and spline geometry details pending client confirmation.',
-    relevantIndustries: ['Three-Wheeler and E-Rickshaw OEMs', 'Two-Wheeler OEMs', 'Four-Wheeler OEMs and Suppliers'],
+    id: 'precision-turned-components', slug: 'precision-turned-components', code: 'CAT-01', title: 'Precision Turned Components',
+    image: { url: '/images/custom-machined-parts.jpg', alt: 'Precision turned machined components', credit: 'J.D. Associates', creditUrl: '/images/custom-machined-parts.jpg' },
+    seoTitle: 'Precision Turned Components, Studs & Pins | J.D. Associates',
+    metaDescription: 'Custom turned studs, knurled screws, pins and fittings in steel, stainless steel, brass and aluminium, made on CNC and automatic lathes in Faridabad.',
+    h1: 'Precision Turned Components Made to Your Drawing',
+    shortDescription: 'Custom studs, screws, pins and fittings turned on CNC and automatic lathes.',
+    fullDescription: 'J.D. Associates turns small and medium parts from bar stock on CNC and automatic lathes, then finishes them to your drawing. The range covers studs, knurled screws, pins and small fittings used in electrical equipment, switchgear and automotive assemblies.',
+    materialsNote: 'Mild steel, alloy steel, stainless steel, brass and aluminium; bright zinc plating and black finishes can be arranged.',
+    drawingNote: 'Send the drawing or sample, material, quantity, thread and tolerance details, and required finish.',
+    relevantIndustries: ['Electrical panels and switchgear', 'Motor and appliance assemblies', 'Automotive subassemblies', 'General engineering'],
     items: [
-      {
-        name: 'Electric Vehicle Rear Axle Shaft – 17 inch',
-        note: 'Confirmed length configuration: 17 inch',
-        specStatus: 'Material grade & spline specifications pending client confirmation',
-      },
-      {
-        name: 'Rear Axle 17.2 inch EV Shaft',
-        note: 'Confirmed length configuration: 17.2 inch',
-        specStatus: 'Material grade & spline specifications pending client confirmation',
-      },
-      {
-        name: 'Rear Axle 18.5 inch EV Shaft',
-        note: 'Confirmed length configuration: 18.5 inch',
-        specStatus: 'Material grade & spline specifications pending client confirmation',
-      },
-      {
-        name: 'Electric Vehicle Axle Shaft – 17.5 inch',
-        note: 'Confirmed length configuration: 17.5 inch',
-        specStatus: 'Material grade & spline specifications pending client confirmation',
-      },
-      {
-        name: 'Rear Axle Shaft – 18 inch (Older Model)',
-        note: 'Confirmed length configuration: 18 inch legacy profile',
-        specStatus: 'Material grade & spline specifications pending client confirmation',
-      },
+      { name: 'Precision Screws and Bolts', note: 'Machined screw and bolt components', specStatus: 'Drawing-based component', image: '/products/Precision Screws and Bolts.jpeg' },
+      { name: 'Threaded Screws, Bolts and Fasteners', note: 'Threaded fastener assortment', specStatus: 'Drawing-based component', image: '/products/Threaded Screws, Bolts and Fasteners.jpeg' },
+      { name: 'Machined Stainless Steel Threaded Component', note: 'Stainless threaded shaft component', specStatus: 'Drawing-based component', image: '/products/Machined Stainless Steel Threaded Component.jpeg' },
+      { name: 'Precision Turned Pins, Studs and Bushes', note: 'Turned pins, studs and bush components', specStatus: 'Drawing-based component', image: '/products/Precision Turned Pins, Studs and Bushes.jpeg' },
+      { name: 'Precision Metal Tool Pins and Components', note: 'Small machined pins and tool components', specStatus: 'Drawing-based component', image: '/products/Precision Metal Tool Pins and Components.jpeg' },
+    ],
+    processSteps: ['Bar stock is cut to length on a band saw.', 'Diameters, steps, grooves and tapers are turned on CNC turning machines and Traub automatic lathes.', 'Threading, knurling, cross-drilling and milling of flats are completed on the lathe or separate machines.', 'Edges are deburred, then parts are plated or blackened where the drawing specifies.', 'Dimensions, surface finish and hardness are checked in the metrology area.'],
+    whyBuy: ['Made to your drawing, with samples and prints reviewed before production', 'Several turning machines available for repeat orders', 'In-house inspection at each stage', 'ISO 9001:2015 certified for precision machined components'],
+    quoteNote: 'Drawing or sample, material, quantity, thread and tolerance details, and finish.',
+    faqs: [
+      { question: 'Can you make a part from a sample without a drawing?', answer: 'Yes. We can review the sample and prepare a drawing for your approval before production.' },
+      { question: 'Which materials do you turn?', answer: 'Steel, stainless steel, brass, copper and aluminium.' },
+      { question: 'Do you supply plated parts?', answer: 'Plating can be arranged for parts that require it.' },
     ],
   },
   {
-    id: 'metal-shafts',
-    slug: 'metal-shafts',
-    code: 'CAT-02',
-    title: 'Metal Shafts',
-    image: {
-      url: '/images/metal-shafts.jpg',
-      alt: 'Metal lathe in a workshop',
-      credit: 'LISK OBE',
-      creditUrl: 'https://unsplash.com/photos/close-up-of-an-old-metal-lathe-in-a-workshop-_VBsh_IKsD8',
-    },
-    shortDescription:
-      'Precision-machined metal shafts including EV axle variants and specialized Excel shaft configurations.',
-    fullDescription:
-      'CNC-machined stepped and straight metal shafts engineered for concentricity and clean surface finish across mobility and drivetrain assemblies.',
-    materialsNote: 'Machinable across Steel, Stainless Steel, Brass, Copper, and Aluminium per specification.',
-    drawingNote: 'Full dimensional tolerances and surface finish specifications pending client confirmation.',
-    relevantIndustries: ['Three-Wheeler and E-Rickshaw OEMs', 'Two-Wheeler OEMs', 'General Engineering and Industrial Machinery'],
+    id: 'copper-brass-aluminium-electrical-components', slug: 'copper-brass-aluminium-electrical-components', code: 'CAT-02', title: 'Copper, Brass and Aluminium Electrical Components',
+    image: { url: '/images/cams-and-gears.jpg', alt: 'Copper, brass and aluminium electrical components', credit: 'J.D. Associates', creditUrl: '/images/cams-and-gears.jpg' },
+    seoTitle: 'Copper, Brass & Aluminium Electrical Parts | J.D. Associates',
+    metaDescription: 'CNC machined brass, copper and aluminium parts, including contact terminals, bushes, bus links and rings, made to drawing in Faridabad.',
+    h1: 'Copper, Brass and Aluminium Electrical Components',
+    shortDescription: 'Machined non-ferrous terminals, bus links, bushes and rings for electrical assemblies.',
+    fullDescription: 'Non-ferrous metals conduct electricity well and are easy to machine, so they are the usual choice for electrical contact parts, terminals and light structural parts. J.D. Associates machines brass, copper and aluminium to your drawing.',
+    materialsNote: 'Brass, electrolytic copper and aluminium grades are selected to suit the part.',
+    drawingNote: 'Send the drawing, required current rating, material grade and plating or tinning specification.',
+    relevantIndustries: ['Switchgear', 'Electrical panels', 'Motor and power equipment', 'General electrical assemblies'],
     items: [
-      {
-        name: 'Electric Vehicle Rear Axle 18 inch Shaft',
-        note: 'Confirmed length configuration: 18 inch',
-        specStatus: 'Detailed drawing tolerances pending client confirmation',
-      },
-      {
-        name: 'EV Exel Shaft',
-        note: 'Confirmed EV drivetrain shaft line',
-        specStatus: 'Dimensional specifications pending client confirmation',
-      },
-      {
-        name: 'Excel Shaft',
-        note: 'Confirmed standard shaft configuration',
-        specStatus: 'Dimensional specifications pending client confirmation',
-      },
+      { name: 'Machined Electrical Terminal and Fitting Components', note: 'Terminal and fitting components in the supplied product image', specStatus: 'Drawing-based component', image: '/products/Precision Machined Components and Fittings.jpeg' },
+      { name: 'Machined Electrical Ring and Sleeve Components', note: 'Machined ring and sleeve components', specStatus: 'Drawing-based component', image: '/products/Precision Machined Metal Components.jpeg' },
+      { name: 'Machined Electrical Spacer and Mounting Components', note: 'Machined spacer and mounting components', specStatus: 'Drawing-based component', image: '/products/Precision Machined Metal Components 2.jpeg' },
+    ],
+    processSteps: ['Rod, bar, strip or plate is selected to match the drawing.', 'Stock is cut by band saw, or flat parts are laser cut or pressed.', 'Turning, milling and drilling are performed on CNC lathes, VMC and milling machines.', 'Copper straps are bent and their ends are drilled or machined where required.', 'Parts are deburred and polished; plating or tinning is arranged only as specified.'],
+    whyBuy: ['Copper, brass and aluminium work in one place', 'Turning, milling, drilling and pressing under one roof', 'Machined to drawing and inspected in-house', 'ISO 9001:2015 certified'],
+    faqs: [
+      { question: 'Can you make copper bus links to my drawing?', answer: 'Yes. Send the drawing with the current rating and plating requirements.' },
+      { question: 'Do you offer tin or silver plating?', answer: 'Plating can be arranged for parts that need it.' },
     ],
   },
   {
-    id: 'cardan-shafts',
-    slug: 'cardan-shafts',
-    code: 'CAT-03',
-    title: 'Cardan Shafts',
-    image: {
-      url: '/images/cardan-shafts.jpg',
-      alt: 'Forging steel with sparks',
-      credit: 'Jacob Diehl',
-      creditUrl: 'https://unsplash.com/photos/a-man-working-on-a-piece-of-metal-3r_9N1r6nn0',
-    },
-    shortDescription:
-      'Heavy-duty torque transmission and welding shaft assemblies including RMU Welding Shaft and Shaft 6134.',
-    fullDescription:
-      'Precision-machined cardan and industrial coupling shafts engineered for consistent rotational alignment and reliable mechanical engagement.',
-    materialsNote: 'Machined per client engineering specifications.',
-    drawingNote: 'Torque ratings and material heat-treatment parameters pending client confirmation.',
-    relevantIndustries: ['Three-Wheeler and E-Rickshaw OEMs', 'Four-Wheeler OEMs and Suppliers', 'General Engineering and Industrial Machinery'],
+    id: 'shafts-clevis-pins-bushes', slug: 'shafts-clevis-pins-bushes', code: 'CAT-03', title: 'Shafts, Clevis Pins and Bushes',
+    image: { url: '/images/metal-shafts.jpg', alt: 'Precision shafts, pins and bushes', credit: 'J.D. Associates', creditUrl: '/images/metal-shafts.jpg' },
+    seoTitle: 'Precision Shafts, Clevis Pins & Bushes | J.D. Associates',
+    metaDescription: 'Ground and turned shafts, clevis pins, spindles and bushes in steel and aluminium, made to drawing by J.D. Associates in Faridabad.',
+    h1: 'Precision Shafts, Clevis Pins and Bushes',
+    shortDescription: 'Turned and ground shafts, pins and bushes for mechanisms and moving assemblies.',
+    fullDescription: 'Shafts, pins and bushes carry load and guide movement inside mechanisms, so diameter, straightness and surface finish matter. J.D. Associates turns and grinds these parts to drawing, from short stepped pins to long slender shafts.',
+    materialsNote: 'Mild steel, alloy steel, stainless steel and aluminium. Steel shafts can be turned, ground or heat treated.',
+    drawingNote: 'Send the drawing, material grade, diameter and length tolerance, surface finish, heat treatment and quantity.',
+    relevantIndustries: ['Switchgear operating mechanisms', 'Automotive assemblies', 'General machinery'],
     items: [
-      {
-        name: 'RMU Welding Shaft',
-        note: 'Confirmed cardan/welding shaft configuration',
-        specStatus: 'Technical parameters pending client confirmation',
-      },
-      {
-        name: 'Shaft 6134',
-        note: 'Confirmed model 6134 shaft variant',
-        specStatus: 'Technical parameters pending client confirmation',
-      },
+      { name: 'Polished Steel Shafts and Spring Components', note: 'Polished shaft and spring component group', specStatus: 'Drawing-based component', image: '/products/Polished Steel Shafts and Spring Components.jpeg' },
+      { name: 'Precision Machined Bushes, Pins and Components', note: 'Machined bushes, pins and related components', specStatus: 'Drawing-based component', image: '/products/Precision Machined Bushes, Pins and Components.jpeg' },
+      { name: 'Precision Lead Screw Assembly', note: 'Lead screw assembly with threaded shaft components', specStatus: 'Drawing-based assembly', image: '/products/Precision Lead Screw Assembly.jpeg' },
+      { name: 'Precision Machined Pins, Bushes and Shafts', note: 'Machined pins, bushes and shaft components', specStatus: 'Drawing-based component', image: '/products/Precision Machined Pins, Bushes and Shafts.jpeg' },
+    ],
+    processSteps: ['Round bar is cut to length.', 'CNC turning machines cut steps, grooves and threads.', 'Keyways, flats, cross holes and yoke slots are produced on milling and drilling machines.', 'Centreless and cylindrical grinding is used for critical diameters and finished lengths.', 'Hardening or plating is arranged where the drawing requires it.'],
+    whyBuy: ['Turning and grinding in one facility', 'Long shafts can be ground to the available 1200 mm capacity', 'Metrology support for hardness and surface roughness', 'ISO 9001:2015 certified'],
+    quoteNote: 'Drawing, material grade, diameter and length tolerance, surface finish, heat treatment and quantity.',
+    faqs: [
+      { question: 'What is the longest shaft you can make?', answer: 'The cylindrical grinding capacity is listed at up to 1200 mm. Longer parts can be discussed based on the drawing.' },
+      { question: 'Can you make shafts for e-rickshaws?', answer: 'Yes. EV rear axle shafts can be discussed using the required length and profile.' },
     ],
   },
   {
-    id: 'connecting-rods',
-    slug: 'connecting-rods',
-    code: 'CAT-04',
-    title: 'Connecting Rods',
-    image: {
-      url: '/images/connecting-rods.jpg',
-      alt: 'Engine cross-section showing internal moving parts',
-      credit: 'William Warby',
-      creditUrl: 'https://unsplash.com/photos/a-close-up-of-a-machine-with-gears-on-it-GNlLdPeFh2E',
-    },
-    shortDescription:
-      'Precision-bored and CNC/VMC machined connecting rods built to strict center-to-center drawing tolerances.',
-    fullDescription:
-      'Machined on multi-axis VMC and CNC equipment to achieve clean bore alignment and consistent geometry for automotive and mechanical drive assemblies.',
-    materialsNote: 'Manufactured strictly from client-approved billet or forging specifications.',
-    drawingNote: 'Specific vehicle models, bore dimensions, and weight classes pending client confirmation.',
-    relevantIndustries: ['Two-Wheeler OEMs', 'Three-Wheeler and E-Rickshaw OEMs', 'Four-Wheeler OEMs and Suppliers'],
+    id: 'switchgear-mechanism-parts', slug: 'switchgear-mechanism-parts', code: 'CAT-04', title: 'Switchgear Mechanism Parts and Assemblies',
+    image: { url: '/images/cardan-shafts.jpg', alt: 'Machined switchgear mechanism parts', credit: 'J.D. Associates', creditUrl: '/images/cardan-shafts.jpg' },
+    seoTitle: 'Switchgear Mechanism Parts, Levers & Cams | J.D. Associates',
+    metaDescription: 'Machined levers, cams, crank arms, cam shafts and mechanism plates for switchgear and operating mechanisms, made to drawing in Faridabad.',
+    h1: 'Switchgear Mechanism Parts and Assemblies',
+    shortDescription: 'Machined and assembled levers, cams, shafts and mechanism plates for switchgear.',
+    fullDescription: 'The operating mechanism of a switchgear unit stores and releases spring energy to open and close the circuit, so its parts need accurate holes, flat plates and wear-resistant pivots. J.D. Associates machines and assembles these parts to the customer drawing.',
+    materialsNote: 'Mild and alloy steel, sheet steel and brass bushes. Finishing may include painting or black treatment.',
+    drawingNote: 'Send the part or assembly drawing, finish, fit requirements and quantity.',
+    relevantIndustries: ['Low and medium voltage switchgear', 'Circuit-breaker trucks', 'Electrical panels'],
     items: [
-      {
-        name: 'Custom OEM Connecting Rods',
-        note: 'Manufactured to client blueprint and bore requirements',
-        specStatus: 'Model-specific dimensions pending client confirmation',
-      },
+      { name: 'Black Mechanical Operating Assembly', note: 'Black finished mechanical operating assembly', specStatus: 'Drawing-based assembly', image: '/products/Black Mechanical Operating Assembly.jpeg' },
+      { name: 'Industrial Camshaft and Lever Components', note: 'Camshaft and lever mechanism components', specStatus: 'Drawing-based component', image: '/products/Industrial Camshaft and Lever Components.jpeg' },
+      { name: 'Industrial Electrical Cabinet Mechanism', note: 'Mechanism shown in an electrical cabinet assembly', specStatus: 'Drawing-based assembly', image: '/products/Industrial Electrical Cabinet Mechanism.jpeg' },
+      { name: 'Operating Handles and Camshaft Assembly', note: 'Operating handles fitted with camshaft components', specStatus: 'Drawing-based assembly', image: '/products/Operating Handles and Camshaft Assembly.jpeg' },
+      { name: 'Switchgear Linkages, Springs and Operating Components', note: 'Switchgear linkage and spring component group', specStatus: 'Drawing-based component', image: '/products/Switchgear Linkages, Springs and Operating Components.jpeg' },
+    ],
+    processSteps: ['Mechanism plates are cut by fibre laser or blanked on a press.', 'Hydraulic and mechanical presses pierce, blank and lightly form parts.', 'Levers, cams and crank arms are milled, drilled and turned.', 'Parts are deburred and painted or black finished as specified.', 'Bushes, bearings, springs, rivets and pins are fitted and inspected in the assembly area.'],
+    whyBuy: ['Laser cutting, pressing, machining and assembly in one facility', 'Assembly fixtures for repeat builds', '350-ton hydraulic press and mechanical presses', 'ISO 9001:2015 certified'],
+    faqs: [
+      { question: 'Can you supply complete assemblies, not just parts?', answer: 'Yes. We have an assembly area where bushes, springs and pins can be fitted.' },
+      { question: 'Do you need a sample before starting?', answer: 'A drawing is best. For repeat parts, a sample helps us match fit and finish.' },
     ],
   },
   {
-    id: 'cams-and-gears',
-    slug: 'cams-and-gears',
-    code: 'CAT-05',
-    title: 'Cams and Gears',
-    image: {
-      url: '/images/cams-and-gears.jpg',
-      alt: 'Close-up of industrial gears and machinery',
-      credit: 'Eric Prouzet',
-      creditUrl: 'https://unsplash.com/photos/close-up-of-old-industrial-gears-and-machinery-3haIGP0Z2ME',
-    },
-    shortDescription:
-      'Precision-profiled cams and gears engineered for smooth power transmission and timing accuracy.',
-    fullDescription:
-      'Produced with CNC and VMC machining processes to support automotive drivetrain, actuation, and industrial mechanical motion systems.',
-    materialsNote: 'Machined in Steel, Stainless Steel, Brass, or Aluminium based on application load.',
-    drawingNote: 'Module, pitch, and tooth profile specifications pending client confirmation.',
-    relevantIndustries: ['Two-Wheeler OEMs', 'Four-Wheeler OEMs and Suppliers', 'General Engineering and Industrial Machinery'],
+    id: 'sheet-metal-components', slug: 'sheet-metal-components', code: 'CAT-05', title: 'Sheet-Metal Components',
+    image: { url: '/images/custom-machined-parts.jpg', alt: 'Pressed and laser-cut sheet metal components', credit: 'J.D. Associates', creditUrl: '/images/custom-machined-parts.jpg' },
+    seoTitle: 'Sheet Metal Components & Laser Cut Parts | J.D. Associates',
+    metaDescription: 'Pressed and laser-cut sheet metal parts, including laminations, brackets, covers and channels, made to drawing by J.D. Associates in Faridabad.',
+    h1: 'Sheet-Metal Components',
+    shortDescription: 'Flat and formed sheet-metal parts produced by stamping, pressing or fibre laser cutting.',
+    fullDescription: 'Flat and formed sheet-metal parts are made by blanking on a press or by fibre laser cutting. J.D. Associates offers both routes for high-volume press tools and flexible small-batch production.',
+    materialsNote: 'Mild steel, galvanised and plated sheet, stainless steel, brass and aluminium sheet.',
+    drawingNote: 'Send the drawing, material, thickness, finish and quantity. Tell us whether tooling or laser-only production is preferred.',
+    relevantIndustries: ['Motors', 'Switchgear', 'Electrical panels', 'Appliance assemblies'],
     items: [
-      {
-        name: 'Precision Machined Cams',
-        note: 'Profiled to client timing and lift drawings',
-        specStatus: 'Cam profile specifications pending client confirmation',
-      },
-      {
-        name: 'Automotive & Industrial Gears',
-        note: 'Machined blanks and gear components to specification',
-        specStatus: 'Gear module and pitch specifications pending client confirmation',
-      },
+      { name: 'Formed Metal Brackets and Mounting Plates', note: 'Formed bracket and mounting plate components', specStatus: 'Drawing-based component', image: '/products/Formed Metal Brackets and Mounting Plates.jpeg' },
+      { name: 'Precision Stamped Plates, Bushes and Metal Inserts', note: 'Stamped plates with bushes and metal inserts', specStatus: 'Drawing-based component', image: '/products/Precision Stamped Plates, Bushes and Metal Inserts.jpeg' },
+      { name: 'Slotted Rotor Discs and Electrical Stamping Parts', note: 'Slotted discs and stamped electrical components', specStatus: 'Drawing-based component', image: '/products/Slotted Rotor Discs  Electrical Stamping Parts.jpeg' },
+      { name: 'Slotted Rotor Plates and Laminated Metal Components', note: 'Slotted rotor plates and laminated metal components', specStatus: 'Drawing-based component', image: '/products/Slotted Rotor Plates and Laminated Metal Components.jpeg' },
+      { name: 'Zinc-Plated Metal Mounting Brackets', note: 'Zinc-plated formed mounting brackets', specStatus: 'Drawing-based component', image: '/products/Zinc-Plated Metal Mounting Brackets.jpeg' },
+      { name: 'Precision Metal Plates with Hardware', note: 'Precision metal plates with fitted hardware', specStatus: 'Drawing-based component', image: '/products/Precision Metal Plates with Hardware.jpeg' },
+    ],
+    processSteps: ['Sheet or strip is selected by material and thickness.', 'Press tools blank and pierce high-volume parts.', 'Fibre laser cutting produces profiles directly from the drawing for small batches and changes.', 'Bending and light forming are done on mechanical and hydraulic presses.', 'Edges are deburred and parts are plated, painted or left plain.'],
+    whyBuy: ['Press shop and laser cutting under one roof', 'Tool or no-tool options to suit your volume', 'Profile and dimensional inspection', 'ISO 9001:2015 certified'],
+    faqs: [
+      { question: 'What is the maximum sheet thickness you can cut?', answer: 'This depends on material type and laser capability. Send the material and thickness for confirmation.' },
+      { question: 'Can you make a press tool for my part?', answer: 'Press tooling requirements need to be reviewed. Jigs, fixtures and gauges can also be discussed.' },
     ],
   },
   {
-    id: 'custom-machined-parts',
-    slug: 'custom-machined-parts',
-    code: 'CAT-06',
-    title: 'Custom Machined Parts, Jig Fixtures and Receiving Gauges',
-    image: {
-      url: '/images/custom-machined-parts.jpg',
-      alt: 'CNC machine in an industrial metal workshop',
-      credit: 'Zoshua Colah',
-      creditUrl: 'https://unsplash.com/photos/man-standing-in-a-cluttered-industrial-workshop-OX3fv8D6QAk',
-    },
-    shortDescription:
-      'Bespoke CNC/VMC machined components, production jig fixtures, and precision receiving gauges built to drawing.',
-    fullDescription:
-      'Dedicated manufacturing of custom parts, assembly/machining jig fixtures, and receiving gauges tailored to OEM production lines and quality verification workflows.',
-    materialsNote: 'Steel, Stainless Steel, Brass, Copper, and Aluminium supported.',
-    drawingNote: 'Custom-built per 2D/3D engineering drawings supplied by the client.',
-    relevantIndustries: [
-      'Two-Wheeler OEMs',
-      'Three-Wheeler and E-Rickshaw OEMs',
-      'Four-Wheeler OEMs and Suppliers',
-      'Electrical and Switchgear Equipment',
-      'General Engineering and Industrial Machinery',
-    ],
+    id: 'aluminium-flanges-housings-hubs', slug: 'aluminium-flanges-housings-hubs', code: 'CAT-06', title: 'Aluminium Machined Flanges, Housings and Hubs',
+    image: { url: '/images/axle-shafts.jpg', alt: 'Aluminium machined flanges, housings and hubs', credit: 'J.D. Associates', creditUrl: '/images/axle-shafts.jpg' },
+    seoTitle: 'Aluminium Machined Flanges, Housings & Hubs | J.D. Associates',
+    metaDescription: 'CNC machined aluminium flanges, housings, connector blocks and hubs made to drawing by J.D. Associates in Faridabad, Haryana.',
+    h1: 'Aluminium Machined Flanges, Housings and Hubs',
+    shortDescription: 'Lightweight CNC-machined aluminium castings, housings, flanges and hubs.',
+    fullDescription: 'Aluminium is light, machines cleanly and resists corrosion, which makes it a good choice for housings, flanges and hubs. J.D. Associates machines these parts from cast blanks, bar or plate to your drawing.',
+    materialsNote: 'Aluminium bar, plate and castings selected or supplied according to the job.',
+    drawingNote: 'Send the alloy, drawing, casting source, tolerances and coating requirement.',
+    relevantIndustries: ['Electrical equipment', 'Motors and pumps', 'Cooling and air-handling assemblies', 'Automotive subassemblies'],
     items: [
-      {
-        name: 'Custom CNC & VMC Machined Parts',
-        note: 'Drawing-based production across 5 verified metals',
-        specStatus: 'Quoted per engineering drawing',
-      },
-      {
-        name: 'Production Jig Fixtures',
-        note: 'Custom workholding and alignment fixtures',
-        specStatus: 'Built to client assembly/machining specifications',
-      },
-      {
-        name: 'Receiving Gauges',
-        note: 'Custom component verification and go/no-go receiving gauges',
-        specStatus: 'Built to client component geometry',
-      },
+      { name: 'Aluminium Machined Flanges and Hubs', note: 'Machined aluminium flange and hub components', specStatus: 'Drawing-based component', image: '/products/Aluminium Machined Flanges and Hubs.jpeg' },
+      { name: 'Cast Metal Flange Housing', note: 'Cast flange housing shown after machining', specStatus: 'Drawing-based component', image: '/products/Cast Metal Flange Housing.jpeg' },
+      { name: 'Machined Metal Flange with Sealing Ring', note: 'Machined flange and sealing ring component', specStatus: 'Drawing-based component', image: '/products/Machined Metal Flange with Sealing Ring.jpeg' },
+      { name: 'Twin-Port Machined Flange', note: 'Machined twin-port flange component', specStatus: 'Drawing-based component', image: '/products/Twin-Port Machined Flange.jpeg' },
+      { name: 'Industrial Metal Mounting Component', note: 'Machined metal mounting component', specStatus: 'Drawing-based component', image: '/products/Industrial Metal Mounting Component.jpeg' },
+    ],
+    processSteps: ['Cast blanks are inspected or bar and plate are cut to size.', 'Outer diameters, bores, faces and spigots are turned on CNC lathes.', 'VMC machines mill lug faces, mounting pads and port faces and drill holes to position.', 'Threads are tapped, edges deburred and surfaces cleaned.', 'Bore size, flatness and hole position are checked before dispatch.'],
+    whyBuy: ['Four VMC machines for hole patterns and complex faces', 'Turning and milling under one roof', 'Machining to supplied castings or drawings', 'ISO 9001:2015 certified'],
+    faqs: [
+      { question: 'Can you machine castings that I supply?', answer: 'Yes. Customer-supplied castings can be machined to a provided drawing.' },
+      { question: 'What size of part can your VMC machines take?', answer: 'The listed VMC working range is 350 x 450 x 500 mm. Confirm the final requirement before machining.' },
     ],
   },
 ];
@@ -396,12 +343,12 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     verificationStatus: 'confirmed',
     verificationLabel: 'Confirmed OEM Sector',
     description:
-      'Supplying precision-machined shafts, connecting rods, cams, gears, and custom drawing-based components engineered for two-wheeler powertrain and chassis assemblies.',
+      'Supporting mobility and automotive assemblies with drawing-based turned components, shafts, bushes and machined aluminium parts.',
     componentCategories: [
-      { label: 'Metal Shafts', categoryId: 'metal-shafts' },
-      { label: 'Connecting Rods', categoryId: 'connecting-rods' },
-      { label: 'Cams and Gears', categoryId: 'cams-and-gears' },
-      { label: 'Custom Machined Parts', categoryId: 'custom-machined-parts' },
+      { label: 'Precision Turned Components', categoryId: 'precision-turned-components' },
+      { label: 'Shafts and Bushes', categoryId: 'shafts-clevis-pins-bushes' },
+      { label: 'Electrical Components', categoryId: 'copper-brass-aluminium-electrical-components' },
+      { label: 'Aluminium Machined Parts', categoryId: 'aluminium-flanges-housings-hubs' },
     ],
   },
   {
@@ -411,11 +358,11 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     verificationStatus: 'confirmed',
     verificationLabel: 'Confirmed OEM Sector',
     description:
-      'Manufacturing confirmed EV rear axle shafts across 17 inch, 17.2 inch, 17.5 inch, 18 inch, and 18.5 inch configurations, along with EV Exel shafts and drivetrain hardware.',
+      'Supporting e-rickshaw and three-wheeler applications with precision shafts, bushings, operating pins and custom machined components.',
     componentCategories: [
-      { label: 'Axle Shafts', categoryId: 'axle-shafts' },
-      { label: 'Metal Shafts', categoryId: 'metal-shafts' },
-      { label: 'Cardan Shafts', categoryId: 'cardan-shafts' },
+      { label: 'Shafts and Bushes', categoryId: 'shafts-clevis-pins-bushes' },
+      { label: 'Precision Turned Components', categoryId: 'precision-turned-components' },
+      { label: 'Switchgear Mechanism Parts', categoryId: 'switchgear-mechanism-parts' },
     ],
   },
   {
@@ -425,12 +372,12 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     verificationStatus: 'confirmed',
     verificationLabel: 'Confirmed OEM Sector',
     description:
-      'Supporting four-wheeler OEMs and Tier suppliers with custom CNC/VMC machined components, connecting rods, cams, gears, cardan shafts, and production jig fixtures.',
+      'Supporting automotive assemblies with precision shafts, turned components, sheet-metal parts and aluminium machined housings and hubs.',
     componentCategories: [
-      { label: 'Cardan Shafts', categoryId: 'cardan-shafts' },
-      { label: 'Connecting Rods', categoryId: 'connecting-rods' },
-      { label: 'Cams and Gears', categoryId: 'cams-and-gears' },
-      { label: 'Jig Fixtures & Gauges', categoryId: 'custom-machined-parts' },
+      { label: 'Aluminium Machined Parts', categoryId: 'aluminium-flanges-housings-hubs' },
+      { label: 'Shafts and Bushes', categoryId: 'shafts-clevis-pins-bushes' },
+      { label: 'Precision Turned Components', categoryId: 'precision-turned-components' },
+      { label: 'Sheet-Metal Components', categoryId: 'sheet-metal-components' },
     ],
   },
   {
@@ -442,8 +389,9 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     description:
       'Precision-machined Brass, Copper, Aluminium, and Stainless Steel components and custom fixtures tailored to electrical and switchgear equipment drawings.',
     componentCategories: [
-      { label: 'Custom Machined Parts', categoryId: 'custom-machined-parts' },
-      { label: 'Metal Shafts', categoryId: 'metal-shafts' },
+      { label: 'Switchgear Mechanism Parts', categoryId: 'switchgear-mechanism-parts' },
+      { label: 'Copper, Brass and Aluminium Parts', categoryId: 'copper-brass-aluminium-electrical-components' },
+      { label: 'Sheet-Metal Components', categoryId: 'sheet-metal-components' },
     ],
   },
   {
@@ -453,11 +401,11 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     verificationStatus: 'pending_verification',
     verificationLabel: 'Application scope subject to client verification',
     description:
-      'Drawing-led CNC and VMC machined shafts, gears, jig fixtures, and receiving gauges supporting broader industrial machinery and engineering assemblies.',
+      'Drawing-led turned components, shafts, bushes, sheet-metal parts and machined assemblies supporting industrial machinery and engineering applications.',
     componentCategories: [
-      { label: 'Custom Machined Parts', categoryId: 'custom-machined-parts' },
-      { label: 'Cams and Gears', categoryId: 'cams-and-gears' },
-      { label: 'Cardan Shafts', categoryId: 'cardan-shafts' },
+      { label: 'Precision Turned Components', categoryId: 'precision-turned-components' },
+      { label: 'Shafts and Bushes', categoryId: 'shafts-clevis-pins-bushes' },
+      { label: 'Sheet-Metal Components', categoryId: 'sheet-metal-components' },
     ],
   },
 ];
@@ -466,7 +414,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'What types of precision components does JD Associates manufacture?',
     answer:
-      'JD Associates manufactures assembly products, precision shafts and turned components, machined parts, gears and metal components, and custom drawing-based components including jig fixtures and receiving gauges.',
+      'JD Associates manufactures precision turned components, copper and aluminium electrical parts, shafts and bushes, switchgear mechanism assemblies, sheet-metal parts and aluminium machined components.',
   },
   {
     question: 'Does JD Associates manufacture components according to customer drawings?',
@@ -522,7 +470,7 @@ export const ABOUT_STRENGTHS = [
     code: '03',
     title: 'Large Product Line',
     description:
-      'Comprehensive portfolio spanning EV axle shafts, metal shafts, cardan shafts, connecting rods, cams, gears, and gauges.',
+      'Comprehensive portfolio spanning precision turned components, electrical parts, shafts, switchgear mechanisms, sheet-metal components and aluminium machined parts.',
   },
   {
     code: '04',

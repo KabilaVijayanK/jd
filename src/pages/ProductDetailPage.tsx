@@ -20,7 +20,7 @@ export function ProductDetailPage() {
   const breadcrumbs = [
     { name: 'Home', path: '/' },
     { name: 'Products', path: '/products/' },
-    { name: category.title, path: `/products/?category=${category.id}` },
+    { name: category.title, path: `/products/${category.id}/` },
     { name: product.name, path: productPath(product) },
   ];
 
@@ -51,7 +51,7 @@ export function ProductDetailPage() {
           <Breadcrumbs items={breadcrumbs} />
 
           <Link
-            to={`/products/?category=${category.id}`}
+            to={`/products/${category.id}/`}
             className={`mt-6 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-[#334E68] hover:text-[#102A43] ${ring}`}
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -66,22 +66,11 @@ export function ProductDetailPage() {
                   categoryId={category.id}
                   slug={product.slug}
                   name={product.name}
+                  imageUrl={product.image}
                   width={1400}
                   eager
                   className="aspect-[4/3] lg:aspect-[16/11]"
                 />
-                <figcaption className="px-4 py-3 text-xs text-[#64748B]">
-                  Illustrative photo by{' '}
-                  <a
-                    href={category.image.creditUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-[#334E68] underline decoration-[#334E68]/40 underline-offset-2 hover:text-[#075B91]"
-                  >
-                    {category.image.credit}
-                  </a>{' '}
-                  on Unsplash
-                </figcaption>
               </figure>
             </div>
 
@@ -186,7 +175,7 @@ export function ProductDetailPage() {
                   More in {category.title}
                 </h2>
                 <Link
-                  to={`/products/?category=${category.id}`}
+                  to={`/products/${category.id}/`}
                   className={`rounded text-sm font-semibold text-[#075B91] hover:underline ${ring}`}
                 >
                   View all
