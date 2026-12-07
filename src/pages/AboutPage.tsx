@@ -336,11 +336,32 @@ export function AboutPage() {
 
         <section className="bg-white pb-20 lg:pb-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-10 pt-20 lg:grid-cols-12 lg:gap-16 lg:pt-28">
-              <SectionHeading label="Who we are" className="lg:col-span-6">
-                Building precision through manufacturing expertise.
-              </SectionHeading>
-              <div className="lg:col-span-6">
+            <div className="grid grid-cols-1 items-center gap-10 pt-20 lg:grid-cols-12 lg:gap-16 lg:pt-28">
+              <RevealBlock className="lg:col-span-4">
+                <figure className="overflow-hidden rounded-2xl border border-[#CFE6F5] bg-[#F5F9FC] p-3 shadow-xl shadow-[#14263A]/10">
+                  <div className="aspect-[4/5] overflow-hidden rounded-xl bg-white">
+                    <img
+                      src="/prd2.png"
+                      alt="Precision-machined threaded metal component"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <figcaption className="flex items-center justify-between gap-4 px-2 pb-1 pt-4">
+                    <span className="font-display text-sm font-bold text-[#14263A]">
+                      Precision-machined components
+                    </span>
+                    <span className="shrink-0 rounded-full bg-[#E8F5FD] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#17638C]">
+                      Built to spec
+                    </span>
+                  </figcaption>
+                </figure>
+              </RevealBlock>
+              <div className="lg:col-span-8">
+                <SectionHeading label="Who we are">
+                  Building precision through manufacturing expertise.
+                </SectionHeading>
                 <p className="leading-relaxed text-[#334E68] sm:text-lg">
                   JD Associates offers precision machining of components made from various
                   materials. The company is equipped with advanced manufacturing machines operated
@@ -534,7 +555,7 @@ export function AboutPage() {
         </section>
 
         {/* Quality commitment + policy, one continuous dark band */}
-        <section className="bg-[#14263A] py-20 text-white lg:py-28">
+        <section id="quality-commitment" className="scroll-mt-24 bg-[#14263A] py-20 text-white lg:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
@@ -551,13 +572,40 @@ export function AboutPage() {
                   improvement is achieved through teamwork, training and motivation.
                 </p>
               </div>
-              <ul className="grid grid-cols-1 gap-px self-start overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-7">
+              <figure className="overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl shadow-black/20 lg:col-span-7">
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
+                  <video
+                    className="h-full w-full object-contain"
+                    controls
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="JD Associates quality and manufacturing process"
+                  >
+                    <source src="/prd1.mp4" type="video/mp4" />
+                    Your browser does not support embedded video.{' '}
+                    <a className="underline" href="/prd1.mp4">
+                      Open the video
+                    </a>
+                    .
+                  </video>
+                </div>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                  <span className="font-display text-sm font-bold text-white">
+                    A closer look at quality in action
+                  </span>
+                  <span className="text-xs font-medium text-white/60">
+                    JD Associates · Quality commitment
+                  </span>
+                </figcaption>
+              </figure>
+              <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
                 {qualityItems.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <li key={item.title} className="bg-[#14263A] p-8 sm:p-10">
+                    <li key={item.title} className="bg-[#14263A] p-6 sm:p-8">
                       <Icon className="h-8 w-8 text-[#7CCBF7]" aria-hidden="true" />
-                      <h3 className="mt-6 font-display text-xl font-bold">{item.title}</h3>
+                      <h3 className="mt-5 font-display text-lg font-bold">{item.title}</h3>
                     </li>
                   );
                 })}

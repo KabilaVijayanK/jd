@@ -539,6 +539,53 @@ export function FacilitiesPage() {
             
           </section>
 
+          {/* QUALITY PROCESS FILM */}
+          <section aria-labelledby="quality-process-heading" className="pb-16 lg:pb-24">
+            <div className="grid items-center gap-8 rounded-[2rem] border border-[#CFE6F5] bg-white p-5 shadow-xl shadow-[#14263A]/[0.06] sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
+              <RevealBlock className="lg:col-span-4">
+                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#17638C]">
+                  <span className="h-0.5 w-8 bg-[#38BDF8]" aria-hidden="true" />
+                  Quality in action
+                </p>
+                <h2
+                  id="quality-process-heading"
+                  className="mt-4 font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl"
+                >
+                  Precision checked at every step.
+                </h2>
+                <p className="mt-4 leading-relaxed text-[#52677C]">
+                  See how our manufacturing and inspection work come together to support consistent,
+                  drawing-led production.
+                </p>
+              </RevealBlock>
+              <RevealBlock delay={0.08} className="lg:col-span-8">
+                <figure className="overflow-hidden rounded-2xl border border-[#14263A]/10 bg-[#0B1C2C] p-2 shadow-2xl shadow-[#14263A]/15">
+                  <div className="aspect-video overflow-hidden rounded-xl bg-black">
+                    <video
+                      className="h-full w-full object-contain"
+                      controls
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label="JD Associates quality and manufacturing process"
+                    >
+                      <source src="/prd1.mp4" type="video/mp4" />
+                      Your browser does not support embedded video.{' '}
+                      <a className="underline" href="/prd1.mp4">
+                        Open the video
+                      </a>
+                      .
+                    </video>
+                  </div>
+                  <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-white">
+                    <span className="font-display text-sm font-bold">JD Associates · Quality process</span>
+                    <span className="text-xs font-medium text-white/60">Use the player controls to watch</span>
+                  </figcaption>
+                </figure>
+              </RevealBlock>
+            </div>
+          </section>
+
           {/* 03 ASSEMBLY */}
           <Chapter
             id="assembly-area"

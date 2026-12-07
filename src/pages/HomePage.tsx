@@ -819,7 +819,7 @@ export function HomePage() {
                     className="mx-auto block h-[300px] w-full object-contain sm:h-[360px] lg:h-[400px]"
                   />
                 </div>
-                <Link to="/about-us/" className="mt-5 inline-flex items-center gap-2 text-sm font-bold">
+                <Link to="/about-us/#quality-commitment" className="mt-5 inline-flex items-center gap-2 text-sm font-bold">
                   View company quality <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
