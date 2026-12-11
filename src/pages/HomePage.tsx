@@ -871,7 +871,7 @@ export function HomePage() {
             <h2 id="customers-heading" className="text-center font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
               Trusted by industry <span className="text-[#1D7CF2]">leaders</span>
             </h2>
-            <ul className="mt-10 grid grid-cols-2 border-l border-t border-[#CFE5FB] bg-white sm:grid-cols-4">
+            <ul className="mt-10 grid grid-cols-3 border-l border-t border-[#CFE5FB] bg-white">
               {CUSTOMER_LOGOS.map((client) => (
                 <li key={client.name} className="flex min-h-24 items-center justify-center border-b border-r border-[#CFE5FB] bg-white p-4">
                   <img
@@ -884,9 +884,7 @@ export function HomePage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-center text-xs text-[#4F77A3]">
-              Client logos are shown for company-profile reference.
-            </p>
+           
           </div>
         </section>
 

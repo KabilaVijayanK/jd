@@ -480,7 +480,7 @@ export function IndustriesPage() {
                 Customer names are presented together and are not linked to specific industries or projects.
               </p>
             </RevealBlock>
-            <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <ul className="mt-10 grid grid-cols-3 gap-3">
               {CUSTOMER_LOGOS.map((customer, index) => (
                 <li key={customer.name}>
                   <RevealBlock delay={index * 0.03}>

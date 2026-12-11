@@ -645,7 +645,7 @@ export function AboutPage() {
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
             <div className="lg:col-span-7 lg:order-2">
               <SectionHeading label="Prestigious customers">Trusted by industry leaders.</SectionHeading>
-              <ul className="mt-8 grid grid-cols-2 border-l border-t border-[#CFE6F5] sm:grid-cols-4">
+              <ul className="mt-8 grid grid-cols-3 border-l border-t border-[#CFE6F5]">
                 {CUSTOMER_LOGOS.map((customer) => (
                   <li
                     key={customer.name}

@@ -140,6 +140,7 @@ export const CUSTOMER_LOGOS = [
   { name: 'Havells', src: '/clients/client6.jpeg' },
   { name: 'Socomec', src: '/clients/client7.jpeg' },
   { name: 'Maruti Suzuki', src: '/clients/client8.jpeg' },
+  { name: 'Stelmec', src: '/clients/client9.png' },
 ] as const;
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [

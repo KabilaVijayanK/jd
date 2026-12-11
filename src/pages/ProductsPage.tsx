@@ -6,7 +6,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ProductImage } from '../components/ProductImage';
 import { PageShell } from '../components/MotionPrimitives';
 import { PRODUCT_CATEGORIES } from '../data/companyData';
-import { ALL_PRODUCTS, productPath } from '../data/productUtils';
+import { ALL_PRODUCTS, productPath, SIZE_ORDER } from '../data/productUtils';
 
 /* Catalogue layout: category sidebar with counts, search + page size bar,
    card grid, pagination. Each card opens /products/:categoryId/:slug/ */
@@ -60,12 +60,15 @@ export function ProductsPage() {
 
   const sidebar = [
     { id: 'all', label: 'All products', code: '', count: ALL_PRODUCTS.length },
-    ...PRODUCT_CATEGORIES.map((c) => ({
-      id: c.id,
-      label: shortTitle(c.id, c.title),
-      code: c.code,
-      count: c.items.length,
-    })),
+    ...PRODUCT_CATEGORIES
+      .slice()
+      .sort((a, b) => (SIZE_ORDER[a.id] ?? 99) - (SIZE_ORDER[b.id] ?? 99))
+      .map((c) => ({
+        id: c.id,
+        label: shortTitle(c.id, c.title),
+        code: c.code,
+        count: c.items.length,
+      })),
   ];
 
   const ring =
