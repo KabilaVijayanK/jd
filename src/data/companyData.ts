@@ -145,7 +145,7 @@ export const CUSTOMER_LOGOS = [
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
-    id: 'precision-turned-components', slug: 'precision-turned-components', code: 'CAT-01', title: 'Precision Turned Components',
+    id: 'precision-turned-components', slug: 'precision-turned-components', code: 'CAT-06', title: 'Precision Turned Components',
     image: { url: '/images/custom-machined-parts.jpg', alt: 'Precision turned machined components', credit: 'J.D. Associates', creditUrl: '/images/custom-machined-parts.jpg' },
     seoTitle: 'Precision Turned Components, Studs & Pins | J.D. Associates',
     metaDescription: 'Custom turned studs, knurled screws, pins and fittings in steel, stainless steel, brass and aluminium, made on CNC and automatic lathes in Faridabad.',
@@ -172,7 +172,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
   },
   {
-    id: 'copper-brass-aluminium-electrical-components', slug: 'copper-brass-aluminium-electrical-components', code: 'CAT-02', title: 'Copper, Brass and Aluminium Electrical Components',
+    id: 'copper-brass-aluminium-electrical-components', slug: 'copper-brass-aluminium-electrical-components', code: 'CAT-05', title: 'Copper, Brass and Aluminium Electrical Components',
     image: { url: '/images/cams-and-gears.jpg', alt: 'Copper, brass and aluminium electrical components', credit: 'J.D. Associates', creditUrl: '/images/cams-and-gears.jpg' },
     seoTitle: 'Copper, Brass & Aluminium Electrical Parts | J.D. Associates',
     metaDescription: 'CNC machined brass, copper and aluminium parts, including contact terminals, bushes, bus links and rings, made to drawing in Faridabad.',
@@ -195,7 +195,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
   },
   {
-    id: 'shafts-clevis-pins-bushes', slug: 'shafts-clevis-pins-bushes', code: 'CAT-03', title: 'Shafts, Clevis Pins and Bushes',
+    id: 'shafts-clevis-pins-bushes', slug: 'shafts-clevis-pins-bushes', code: 'CAT-04', title: 'Shafts, Clevis Pins and Bushes',
     image: { url: '/images/metal-shafts.jpg', alt: 'Precision shafts, pins and bushes', credit: 'J.D. Associates', creditUrl: '/images/metal-shafts.jpg' },
     seoTitle: 'Precision Shafts, Clevis Pins & Bushes | J.D. Associates',
     metaDescription: 'Ground and turned shafts, clevis pins, spindles and bushes in steel and aluminium, made to drawing by J.D. Associates in Faridabad.',
@@ -220,7 +220,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
   },
   {
-    id: 'switchgear-mechanism-parts', slug: 'switchgear-mechanism-parts', code: 'CAT-04', title: 'Switchgear Mechanism Parts and Assemblies',
+    id: 'switchgear-mechanism-parts', slug: 'switchgear-mechanism-parts', code: 'CAT-02', title: 'Switchgear Mechanism Parts and Assemblies',
     image: { url: '/images/cardan-shafts.jpg', alt: 'Machined switchgear mechanism parts', credit: 'J.D. Associates', creditUrl: '/images/cardan-shafts.jpg' },
     seoTitle: 'Switchgear Mechanism Parts, Levers & Cams | J.D. Associates',
     metaDescription: 'Machined levers, cams, crank arms, cam shafts and mechanism plates for switchgear and operating mechanisms, made to drawing in Faridabad.',
@@ -245,7 +245,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
   },
   {
-    id: 'sheet-metal-components', slug: 'sheet-metal-components', code: 'CAT-05', title: 'Sheet-Metal Components',
+    id: 'sheet-metal-components', slug: 'sheet-metal-components', code: 'CAT-03', title: 'Sheet-Metal Components',
     image: { url: '/images/custom-machined-parts.jpg', alt: 'Pressed and laser-cut sheet metal components', credit: 'J.D. Associates', creditUrl: '/images/custom-machined-parts.jpg' },
     seoTitle: 'Sheet Metal Components & Laser Cut Parts | J.D. Associates',
     metaDescription: 'Pressed and laser-cut sheet metal parts, including laminations, brackets, covers and channels, made to drawing by J.D. Associates in Faridabad.',
@@ -271,7 +271,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     ],
   },
   {
-    id: 'aluminium-flanges-housings-hubs', slug: 'aluminium-flanges-housings-hubs', code: 'CAT-06', title: 'Aluminium Machined Flanges, Housings and Hubs',
+    id: 'aluminium-flanges-housings-hubs', slug: 'aluminium-flanges-housings-hubs', code: 'CAT-01', title: 'Aluminium Machined Flanges, Housings and Hubs',
     image: { url: '/images/axle-shafts.jpg', alt: 'Aluminium machined flanges, housings and hubs', credit: 'J.D. Associates', creditUrl: '/images/axle-shafts.jpg' },
     seoTitle: 'Aluminium Machined Flanges, Housings & Hubs | J.D. Associates',
     metaDescription: 'CNC machined aluminium flanges, housings, connector blocks and hubs made to drawing by J.D. Associates in Faridabad, Haryana.',
